@@ -1,6 +1,15 @@
 import { initializeApp, getApps } from 'firebase/app';
 import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, User, signOut } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
+import publicFirebaseConfig from '../../firebase-applet-config.json';
+
+const firebaseConfig = {
+  ...publicFirebaseConfig,
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+};
+
+if (!firebaseConfig.apiKey) {
+  throw new Error('Missing Firebase environment variable: VITE_FIREBASE_API_KEY');
+}
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 export const auth = getAuth(app);
